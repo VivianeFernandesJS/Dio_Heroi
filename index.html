@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classificação do Herói</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: all 0.3s ease; /* Transição suave para mudanças de tema */
+        }
+        /* Estilos do modo claro */
+        body.light {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        body.light .container {
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        body.light h1 {
+            color: #333;
+        }
+        body.light p {
+            color: #555;
+        }
+        body.light input[type="number"] {
+            border: 1px solid #ccc;
+            background-color: #fff;
+            color: #333;
+        }
+        body.light input[type="number"]::placeholder {
+            color: #888;
+        }
+        body.light button {
+            background-color: #007bff;
+        }
+        body.light button:hover {
+            background-color: #0056b3;
+        }
+        /* Estilos do modo escuro */
+        body.dark {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        body.dark .container {
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        body.dark h1 {
+            color: #ffffff;
+        }
+        body.dark p {
+            color: #b0b0b0;
+        }
+        body.dark input[type="number"] {
+            border: 1px solid #424242;
+            background-color: #2c2c2c;
+            color: #e0e0e0;
+        }
+        body.dark input[type="number"]::placeholder {
+            color: #757575;
+        }
+        body.dark button {
+            background-color: #0288d1;
+        }
+        body.dark button:hover {
+            background-color: #0277bd;
+        }
+        /* Estilos gerais */
+        .container {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.2em;
+        }
+        .nivel {
+            font-weight: bold;
+            color: #40c4ff; /* Cor de destaque para o nível */
+        }
+        input[type="number"] {
+            padding: 10px;
+            font-size: 1em;
+            margin: 10px;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        #themeToggle {
+            background-color: #555;
+        }
+        #themeToggle:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body class="dark">
+    <div class="container">
+        <h1>Classificação do Herói</h1>
+        <label for="xpInput">Digite o XP do herói:</label>
+        <input type="number" id="xpInput" placeholder="Ex: 7500" min="0">
+        <button onclick="calcularNivel()">Verificar Nível</button>
+        <button id="themeToggle" onclick="toggleTheme()"> Modo Claro</button>
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function calcularNivel() {
+            // Obtendo o nome e XP do input
+            let nome = "Viviane "; // Você pode alterar o nome aqui ou adicionar um input para o nome
+            let xp = parseInt(document.getElementById("xpInput").value);
+
+            // Variável para armazenar o nível do herói
+            let nivel;
+
+            // Estrutura de decisão para determinar o nível com base no XP
+            if (isNaN(xp) || xp < 0) {
+                nivel = "Inválido (insira um número positivo)";
+            } else if (xp < 1000) {
+                nivel = "Ferro";
+            } else if (xp >= 1001 && xp <= 2000) {
+                nivel = "Bronze";
+            } else if (xp >= 2001 && xp <= 5000) {
+                nivel = "Prata";
+            } else if (xp >= 5001 && xp <= 7000) {
+                nivel = "Ouro";
+            } else if (xp >= 7001 && xp <= 8000) {
+                nivel = "Platina";
+            } else if (xp >= 8001 && xp <= 9000) {
+                nivel = "Ascendente";
+            } else if (xp >= 9001 && xp <= 10000) {
+                nivel = "Imortal";
+            } else if (xp >= 10001) {
+                nivel = "Radiante";
+            }
+
+            // Exibindo a mensagem final no elemento HTML
+            document.getElementById("resultado").innerHTML = 
+                `O herói de nome <strong>${nome}</strong> está no nível <span class="nivel">${nivel}</span>`;
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggleButton = document.getElementById("themeToggle");
+            if (body.classList.contains("dark")) {
+                body.classList.remove("dark");
+                body.classList.add("light");
+                themeToggleButton.textContent = "Modo Escuro";
+            } else {
+                body.classList.remove("light");
+                body.classList.add("dark");
+                themeToggleButton.textContent = "Modo Claro";
+            }
+        }
+    </script>
+</body>
+</html>
